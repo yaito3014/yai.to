@@ -11,7 +11,7 @@ useSeoMeta({
   ogDescription: description,
 })
 
-const { data: repos, error: reposError } = await useFetch('/api/repos', { default: () => [] })
+const { repos, error: reposError } = await useRepos()
 const { data: posts, error: postsError } = await useFetch('/api/zenn', { default: () => [] })
 
 const featured = computed(() =>

@@ -8,11 +8,14 @@
 - `app/pages/projects.vue` — GitHub の公開リポジトリ一覧（言語で絞り込み・並べ替え）
 - `app/pages/writing.vue` — Zenn の記事と本の一覧
 - `server/api/repos.get.ts` / `server/api/zenn.get.ts` — ビルド時に GitHub API と Zenn のフィードを取得
+- `shared/utils/github.ts` — GitHub API のレスポンスを一覧用に変換（ビルド時とブラウザで共用）
 - `app/assets/css/main.css` — デザイントークンとスタイル（ライト / ダーク対応）
 - `public/yaitoPages/abeHiroshi/` — 阿部寛のホームページ風ページ（静的 HTML）
 
 プロジェクトと記事の一覧は `nuxt build` 時に外部 API から取得し、静的 HTML に焼き込まれます。
-内容を更新するには再ビルド（main への push）が必要です。
+プロジェクトの一覧は、表示後にブラウザから GitHub API を呼んで最新の内容に差し替えます（`app/composables/useRepos.ts`）。
+取得に失敗した場合（レート制限など）は焼き込まれた内容がそのまま表示されます。
+記事の一覧を更新するには再ビルド（main への push）が必要です。
 
 ## 開発
 

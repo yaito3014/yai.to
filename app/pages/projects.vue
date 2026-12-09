@@ -5,7 +5,7 @@ useSeoMeta({
   ogTitle: 'Projects | yai.to',
 })
 
-const { data: repos, error } = await useFetch('/api/repos', { default: () => [] })
+const { repos, error, refreshing } = await useRepos()
 
 type SortKey = 'pushed' | 'stars' | 'name'
 const sortKey = ref<SortKey>('pushed')
@@ -43,7 +43,7 @@ const archivedCount = computed(() => repos.value.filter((r) => r.archived).lengt
       <p class="eyebrow">Projects</p>
       <h1>プロジェクト</h1>
       <p class="page-header__lead">
-        GitHub で公開しているリポジトリの一覧です（フォークを除く）。ビルド時に GitHub API から取得しています。
+        GitHub で公開しているリポジトリの一覧です（フォークを除く）。表示時に GitHub API から最新の情報を取得しています。
       </p>
     </header>
 
@@ -80,7 +80,9 @@ const archivedCount = computed(() => repos.value.filter((r) => r.archived).lengt
         </div>
       </div>
 
-      <p class="result-count">{{ visible.length }} 件</p>
+      <p class="result-count" aria-live="polite">
+        {{ visible.length }} 件<template v-if="refreshing"> ・ 最新の情報を取得中…</template>
+      </p>
 
       <div class="card-grid">
         <RepoCard v-for="repo in visible" :key="repo.name" :repo="repo" />
